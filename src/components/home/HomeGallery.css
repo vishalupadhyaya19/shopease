@@ -1,0 +1,81 @@
+.gallery-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start; /* align boxes left */
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.box-wrapper {
+  position: relative;
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  gap: 12px;
+  padding-top: 40px; /* space for discount badge */
+  padding-left: 12px;
+  padding-right: 12px;
+  padding-bottom: 12px;
+}
+
+/* Box widths based on number of products */
+.box-1 {
+  width: 200px;
+  grid-template-columns: 1fr;
+}
+.box-2 {
+  width: 400px;
+  grid-template-columns: 1fr 1fr;
+}
+.box-3 {
+  width: 600px;
+  grid-template-columns: repeat(3, 1fr);
+}
+.box-4 {
+  width: 800px;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Discount badge on top-left of the box */
+.discount-badge {
+  position: absolute;
+  top: 7px;
+  left: 12px;
+  background-color: #ff4d4f;
+  color: #fff;
+  padding: 6px 12px;
+  font-weight: bold;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  z-index: 10;
+}
+
+/* Individual product card */
+.product-card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f9f9f9;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fixed image size */
+.product-card img {
+  width: 100%;
+  height: 180px; /* fixed height */
+  object-fit: cover;
+  display: block;
+}
+
+.product-name {
+  padding: 6px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}

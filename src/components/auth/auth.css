@@ -1,0 +1,47 @@
+.auth-dialog {
+  border: none;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 400px;
+  width: 90%;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.auth-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.auth-dialog h2 {
+  margin-bottom: 15px;
+}
+
+.auth-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-dialog input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.auth-dialog button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.auth-dialog button[type="submit"] {
+  background: #4caf50;
+  color: white;
+}
+
+.close-btn {
+  margin-top: 10px;
+  background: #f44336;
+  color: white;
+}

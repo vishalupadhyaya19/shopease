@@ -1,0 +1,51 @@
+.footer {
+  background: #111827; /* dark gray */
+  color: #f3f4f6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  flex-wrap: wrap;
+}
+
+/* Brand */
+.footer-brand h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #4f46e5; /* indigo */
+}
+.footer-brand p {
+  margin: 5px 0 0;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+/* Links */
+.footer-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+.footer-links li a {
+  text-decoration: none;
+  color: #f3f4f6;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+.footer-links li a:hover {
+  color: #4f46e5;
+}
+
+/* Social */
+.footer-socials {
+  display: flex;
+  gap: 15px;
+}
+.social-icon {
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.social-icon:hover {
+  color: #4f46e5;
+}

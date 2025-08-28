@@ -1,0 +1,234 @@
+/* Container for filters + products */
+.shop-page {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Sidebar filters (fixed left side) */
+/* Sidebar filters (fixed left side, above navbar) */
+.filters {
+  width: 220px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 16px;
+  flex-shrink: 0;
+
+  /* ❌ remove sticky/fixed behavior */
+  position: relative;
+  top: auto;
+  height: auto;
+  overflow-y: visible;
+
+  z-index: 1; /* normal stacking, won’t overlap navbar */
+}
+
+.filters h3 {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.filters ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.filters li {
+  margin-bottom: 10px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.filters li:hover {
+  background-color: #ff4d4f;
+  color: #fff;
+}
+
+/* Filter section inside sidebar */
+.filter-section {
+  margin-bottom: 20px;
+}
+
+.filter-section h4 {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.filter-section input[type="range"] {
+  width: 100%;
+}
+
+.filter-section button {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 6px;
+  border: none;
+  background-color: #ff4d4f;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.filter-section button:hover {
+  background-color: #e04344;
+}
+
+/* Products container */
+.shop-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  flex-grow: 1;
+  justify-content: center; /* ✅ center products if fewer items */
+}
+
+/* Product card styling */
+.shop-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  max-width: 300px; /* ✅ prevents card from stretching too wide */
+  margin: 0 auto; /* ✅ centers inside grid cell */
+}
+
+.shop-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.shop-card img {
+  width: 100%;
+  height: 200px; /* ✅ fixed height */
+  object-fit: cover; /* ✅ prevents distortion, keeps aspect ratio */
+}
+
+.shop-card h3 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 12px;
+  color: #333;
+}
+
+.price {
+  font-weight: bold;
+  color: #ff4d4f;
+  margin: 0 12px 8px 12px;
+}
+
+.short-description {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0 12px 12px 12px;
+  flex-grow: 1;
+}
+
+.details-btn {
+  text-align: center;
+  background-color: #ff4d4f;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 0;
+  font-weight: bold;
+  border-top: 1px solid #ddd;
+  transition: background-color 0.3s;
+}
+
+.details-btn:hover {
+  background-color: #e04344;
+}
+
+/* ===== Range slider (dual thumb) ===== */
+.slider-container {
+  position: relative;
+  width: 100%;
+  height: 30px;
+}
+
+/* background track (gray bar) */
+.slider-container::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: #ddd;
+  transform: translateY(-50%);
+  border-radius: 4px;
+}
+
+/* slider thumbs */
+.slider-container input[type="range"] {
+  position: absolute;
+  pointer-events: none; /* overlap fix */
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  background: transparent;
+}
+
+.slider-container input[type="range"]::-webkit-slider-thumb {
+  pointer-events: all;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff4d4f;
+  border: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+
+.slider-container input[type="range"]::-moz-range-thumb {
+  pointer-events: all;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff4d4f;
+  border: none;
+  cursor: pointer;
+}
+
+/* red active track (between min & max) */
+.slider-track {
+  position: absolute;
+  top: 50%;
+  height: 8px;
+  background: #ff4d4f;
+  transform: translateY(-50%);
+  border-radius: 4px;
+  z-index: 2;
+}
+
+/* Heart button */
+.card-header {
+  position: relative;
+}
+
+.heart-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  transition: transform 0.2s;
+}
+
+.heart-btn:hover {
+  transform: scale(1.2);
+}
